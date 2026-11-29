@@ -1,0 +1,56 @@
+{
+  "name": "tylerjpeters.github.io",
+  "version": "2.0.0",
+  "description": "Personal site: portfolio, blog, and project notes",
+  "scripts": {
+    "dev": "vite",
+    "wasm": "node scripts/build-wasm.mjs",
+    "build": "npm run wasm && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:wasm": "cargo test --manifest-path wasm/Cargo.toml"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tylerjpeters/tylerjpeters.github.io.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tylerjpeters/tylerjpeters.github.io/issues"
+  },
+  "homepage": "https://github.com/tylerjpeters/tylerjpeters.github.io#readme",
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@nuxt/ui": "^4.13.1",
+    "@tanstack/vue-query": "^5.108.4",
+    "@tanstack/vue-router": "^1.170.42",
+    "@unhead/vue": "^3.5.4",
+    "katex": "^0.19.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.161",
+    "@iconify-json/simple-icons": "^1.2.104",
+    "@mdit/plugin-katex": "^1.2.1",
+    "@shikijs/markdown-it": "^4.6.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
+    "shiki": "^4.6.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --ui-container: 72rem;
+  --ui-radius: 0.5rem;
+}
+
+html {
+  scroll-padding-top: calc(var(--ui-header-height) + 1.5rem);
+}
+
+/* ---------------------------------------------------------------------------
+   Rendered Markdown (see plugins/markdown.ts and components/MarkdownContent.vue)
+   Typography comes from @tailwindcss/typography, re-pointed at Nuxt UI's tokens
+   so it follows the colour mode and theme automatically.
+   ------------------------------------------------------------------------ */
+.markdown {
+  --tw-prose-body: var(--ui-text-toned);
+  --tw-prose-headings: var(--ui-text-highlighted);
+  --tw-prose-lead: var(--ui-text-toned);
+  --tw-prose-links: var(--ui-primary);
+  --tw-prose-bold: var(--ui-text-highlighted);
+  --tw-prose-counters: var(--ui-text-muted);
+  --tw-prose-bullets: var(--ui-border-accented);
+  --tw-prose-hr: var(--ui-border);
+  --tw-prose-quotes: var(--ui-text-highlighted);
+  --tw-prose-quote-borders: var(--ui-primary);
+  --tw-prose-captions: var(--ui-text-muted);
+  --tw-prose-kbd: var(--ui-text-highlighted);
+  --tw-prose-code: var(--ui-text-highlighted);
+  --tw-prose-pre-code: inherit;
+  --tw-prose-pre-bg: transparent;
+  --tw-prose-th-borders: var(--ui-border-accented);
+  --tw-prose-td-borders: var(--ui-border);
+  max-width: none;
+}
+
+.markdown a {
+  text-decoration-color: color-mix(in oklab, var(--ui-primary) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.markdown a:hover {
+  text-decoration-color: var(--ui-primary);
+}
+
+/* Heading permalinks */
+.markdown .heading-anchor {
+  margin-left: 0.4em;
+  font-weight: 400;
+  text-decoration: none;
+  color: var(--ui-text-dimmed);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.markdown :is(h1, h2, h3, h4):hover .heading-anchor,
+.markdown .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* Inline code */
+.markdown :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--ui-radius) * 0.75);
+  background: var(--ui-bg-muted);
+  font-size: 0.875em;
+  font-weight: 500;
+}
+.markdown :not(pre) > code::before,
+.markdown :not(pre) > code::after {
+  content: none;
+}
+
+/* Code blocks (Shiki) */
+.markdown .code-block {
+  position: relative;
+  margin: 1.5em 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg-muted);
+  overflow: hidden;
+}
+.markdown .code-block pre {
+  margin: 0;
+  padding: 1rem 1.125rem;
+  border-radius: 0;
+  background: transparent !important;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.markdown .code-block[data-lang]::before {
+  content: attr(data-lang);
+  display: block;
+  padding: 0.375rem 1.125rem;
+  border-bottom: 1px solid var(--ui-border);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+}
+.markdown .code-copy {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: calc(var(--ui-radius) * 0.75);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+.markdown .code-block:not([data-lang]) .code-copy {
+  top: 0.5rem;
+  opacity: 0;
+}
+.markdown .code-block:hover .code-copy,
+.markdown .code-copy:focus-visible {
+  opacity: 1;
+}
+.markdown .code-copy:hover {
+  color: var(--ui-text-highlighted);
+  background: var(--ui-bg-accented);
+}
+
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* Math (KaTeX) */
+.markdown .katex {
+  font-size: 1.08em;
+}
+.markdown .katex-display {
+  margin: 1.5em 0;
+  padding: 0.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Tables */
+.markdown .table-wrap {
+  margin: 1.5em 0;
+  overflow-x: auto;
+}
+.markdown .table-wrap table {
+  margin: 0;
+}
+
+.markdown img {
+  border-radius: var(--ui-radius);
+}
+
+/* Blockquotes: no auto-inserted quotation marks, upright text */
+.markdown blockquote {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ui-text-toned);
+}
+.markdown blockquote p::before,
+.markdown blockquote p::after {
+  content: none;
+}
