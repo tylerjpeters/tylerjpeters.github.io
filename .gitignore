@@ -1,5 +1,13 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+node_modules
+dist
+.nuxt-ui
+auto-imports.d.ts
+components.d.ts
+*.tsbuildinfo
+.DS_Store
+.idea
+.vscode
+
+# Rust / wasm build output (rebuilt by `npm run wasm`)
+wasm/target
+src/wasm/*.wasm
