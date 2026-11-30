@@ -1,0 +1,333 @@
+{
+ "id": "MIN-W01",
+ "n": 6,
+ "box": [
+  2,
+  3
+ ],
+ "difficulty": "Medium",
+ "givens": [
+  [
+   1,
+   4,
+   4
+  ],
+  [
+   2,
+   2,
+   1
+  ],
+  [
+   2,
+   4,
+   3
+  ],
+  [
+   3,
+   6,
+   5
+  ],
+  [
+   4,
+   1,
+   1
+  ],
+  [
+   4,
+   5,
+   6
+  ],
+  [
+   5,
+   1,
+   3
+  ],
+  [
+   5,
+   2,
+   5
+  ],
+  [
+   5,
+   6,
+   2
+  ],
+  [
+   6,
+   1,
+   2
+  ],
+  [
+   6,
+   2,
+   6
+  ]
+ ],
+ "solution": [
+  [
+   5,
+   3,
+   6,
+   4,
+   2,
+   1
+  ],
+  [
+   4,
+   1,
+   2,
+   3,
+   5,
+   6
+  ],
+  [
+   6,
+   2,
+   3,
+   1,
+   4,
+   5
+  ],
+  [
+   1,
+   4,
+   5,
+   2,
+   6,
+   3
+  ],
+  [
+   3,
+   5,
+   4,
+   6,
+   1,
+   2
+  ],
+  [
+   2,
+   6,
+   1,
+   5,
+   3,
+   4
+  ]
+ ],
+ "stats": {
+  "binaries": 216,
+  "constraints": 145,
+  "givens": 11,
+  "proof_nodes": 0
+ },
+ "techniques": {
+  "hidden single": 9,
+  "locked candidates": 1,
+  "naked single": 16
+ },
+ "intro": "With only six digits, look for rows, columns and 2\u00d73 boxes that are nearly full, then for a digit with one home left.",
+ "steps": [
+  {
+   "reveal": [
+    [
+     2,
+     6
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "focus": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "text": "Naked single: r4c4 must be 2 \u2014 row 4, column 4 and box 4 already hold 1, 3, 4, 5 and 6. r2c6 is a naked single too."
+  },
+  {
+   "reveal": [
+    [
+     4,
+     3
+    ]
+   ],
+   "focus": [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "text": "Hidden single: within row 4, 5 can only go in r4c3 \u2014 columns 2 and 6 already hold a 5."
+  },
+  {
+   "reveal": [
+    [
+     5,
+     4
+    ]
+   ],
+   "focus": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "text": "Hidden single: within row 5, 6 can only go in r5c4 \u2014 column 5 and box 5 already hold a 6."
+  },
+  {
+   "reveal": [
+    [
+     6,
+     4
+    ]
+   ],
+   "focus": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "text": "Hidden single: within column 4, 5 can only go in r6c4 \u2014 row 3 already holds a 5."
+  },
+  {
+   "reveal": [
+    [
+     1,
+     6
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "focus": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "text": "Naked single: r1c6 must be 1 \u2014 column 6 and box 2 already hold 2, 3, 4, 5 and 6. r3c4 is a naked single too."
+  },
+  {
+   "reveal": [
+    [
+     3,
+     1
+    ]
+   ],
+   "focus": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "text": "Locked candidates: in column 2, every spot for 4 lies in box 3 (r3c2 and r4c2), so 4 is removed from the rest of box 3: r3c1 and r3c3. That leaves r3c1 = 6."
+  }
+ ],
+ "final": "From here, naked and hidden singles establish the remaining 17 cells."
+}

@@ -35,7 +35,7 @@ const WORDS_PER_MINUTE = 220
 /** Languages highlighted by Shiki. Unknown languages fall back to plain text. */
 const LANGS = [
   'bash', 'c', 'cpp', 'csharp', 'css', 'diff', 'docker', 'fsharp', 'go', 'html',
-  'java', 'javascript', 'json', 'jsx', 'latex', 'lean', 'markdown', 'python',
+  'java', 'javascript', 'json', 'jsx', 'julia', 'latex', 'lean', 'markdown', 'python',
   'r', 'rust', 'sql', 'toml', 'tsx', 'typescript', 'vue', 'yaml',
 ] as const
 

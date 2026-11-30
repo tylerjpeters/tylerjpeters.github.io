@@ -17,6 +17,12 @@ export const demos: Record<string, Demo> = {
       'One main motion, the chair’s options, and a ballot box. This runs in your browser on a small re-implementation of the rules, not the application itself.',
     component: defineAsyncComponent(() => import('./MotionSimulator.vue')),
   },
+  'mini-sudoku': {
+    title: 'Play one',
+    description:
+      'A puzzle Puzzle Lab generated, with the worked solution its logic rater traced. The numbers beside it are from the proof that it has exactly one answer.',
+    component: defineAsyncComponent(() => import('./MiniSudoku.vue')),
+  },
   'lineage-explorer': {
     title: 'Explore real lineage output',
     description:
