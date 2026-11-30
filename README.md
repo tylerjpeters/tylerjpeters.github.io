@@ -50,6 +50,7 @@ Site title, navigation, and social links are in `site.config.ts`.
 
 A project page can embed an interactive demo with `demo: <name>` in its front matter. Demos are
 Vue components registered in `src/demos/index.ts` and are loaded only when their page is opened.
+`src/demos/lineage-data.json` is real output captured from the sqlforge CLI; regenerate it there if the examples change.
 
 ## Contact form
 

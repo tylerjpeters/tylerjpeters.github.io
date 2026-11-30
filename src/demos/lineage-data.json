@@ -1,0 +1,430 @@
+[
+ {
+  "id": "tsql",
+  "title": "Aggregating through a CTE",
+  "dialect": "T-SQL",
+  "blurb": "A filtered CTE joined, grouped and aggregated into a reporting table.",
+  "sql": "CREATE TABLE dbo.Customers (CustomerId INT, Name NVARCHAR(100), Region NVARCHAR(20));\nCREATE TABLE dbo.Orders (OrderId INT, CustomerId INT, Amount DECIMAL(18,2), OrderDate DATE, Status VARCHAR(10));\nCREATE TABLE dbo.Sales (Region NVARCHAR(20), Total DECIMAL(18,2), Cnt INT, LastOrder DATE);\n\nWITH recent AS (\n    SELECT o.CustomerId, o.Amount, o.OrderDate\n    FROM dbo.Orders o\n    WHERE o.Status = 'OPEN'\n)\nINSERT INTO dbo.Sales (Region, Total, Cnt, LastOrder)\nSELECT c.Region, SUM(r.Amount * 1.1), COUNT(*), MAX(r.OrderDate)\nFROM recent r\nJOIN dbo.Customers c ON c.CustomerId = r.CustomerId\nGROUP BY c.Region\nHAVING SUM(r.Amount) > 0;\n",
+  "edges": [
+   {
+    "source": "DBO.CUSTOMERS.Region",
+    "target": "DBO.SALES.Region",
+    "kind": "Direct",
+    "category": "value",
+    "expression": "c.Region"
+   },
+   {
+    "source": "DBO.ORDERS.Amount",
+    "target": "DBO.SALES.Total",
+    "kind": "Aggregate",
+    "category": "value",
+    "transforms": [
+     "*",
+     "SUM"
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "expression": "SUM(r.Amount * 1.1)",
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS",
+    "target": "DBO.SALES.Cnt",
+    "kind": "RowCount",
+    "category": "value",
+    "transforms": [
+     "COUNT"
+    ],
+    "expression": "COUNT(*)",
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS",
+    "target": "DBO.SALES.Cnt",
+    "kind": "RowCount",
+    "category": "value",
+    "transforms": [
+     "COUNT"
+    ],
+    "expression": "COUNT(*)",
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.OrderDate",
+    "target": "DBO.SALES.LastOrder",
+    "kind": "Aggregate",
+    "category": "value",
+    "transforms": [
+     "MAX"
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "expression": "MAX(r.OrderDate)",
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.Status",
+    "target": "DBO.SALES.Region",
+    "kind": "Filter",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS.CustomerId",
+    "target": "DBO.SALES.Region",
+    "kind": "Join",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.CustomerId",
+    "target": "DBO.SALES.Region",
+    "kind": "Join",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS.Region",
+    "target": "DBO.SALES.Region",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.Amount",
+    "target": "DBO.SALES.Region",
+    "kind": "Filter",
+    "category": "indirect",
+    "transforms": [
+     "SUM",
+     ">"
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.Status",
+    "target": "DBO.SALES.Total",
+    "kind": "Filter",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS.CustomerId",
+    "target": "DBO.SALES.Total",
+    "kind": "Join",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.CustomerId",
+    "target": "DBO.SALES.Total",
+    "kind": "Join",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS.Region",
+    "target": "DBO.SALES.Total",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.Amount",
+    "target": "DBO.SALES.Total",
+    "kind": "Filter",
+    "category": "indirect",
+    "transforms": [
+     "SUM",
+     ">"
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.Status",
+    "target": "DBO.SALES.Cnt",
+    "kind": "Filter",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS.CustomerId",
+    "target": "DBO.SALES.Cnt",
+    "kind": "Join",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.CustomerId",
+    "target": "DBO.SALES.Cnt",
+    "kind": "Join",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS.Region",
+    "target": "DBO.SALES.Cnt",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.Amount",
+    "target": "DBO.SALES.Cnt",
+    "kind": "Filter",
+    "category": "indirect",
+    "transforms": [
+     "SUM",
+     ">"
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.Status",
+    "target": "DBO.SALES.LastOrder",
+    "kind": "Filter",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS.CustomerId",
+    "target": "DBO.SALES.LastOrder",
+    "kind": "Join",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.CustomerId",
+    "target": "DBO.SALES.LastOrder",
+    "kind": "Join",
+    "category": "indirect",
+    "transforms": [
+     "="
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "DBO.CUSTOMERS.Region",
+    "target": "DBO.SALES.LastOrder",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "opaque": true
+   },
+   {
+    "source": "DBO.ORDERS.Amount",
+    "target": "DBO.SALES.LastOrder",
+    "kind": "Filter",
+    "category": "indirect",
+    "transforms": [
+     "SUM",
+     ">"
+    ],
+    "via": [
+     "cte recent"
+    ],
+    "opaque": true
+   }
+  ],
+  "diagnostics": [
+   {
+    "severity": "info",
+    "code": "types.overflow",
+    "message": "DBO.SALES.Total \u2190 SUM(r.Amount * 1.1): DECIMAL(38,3) holds up to 35 integer digits, DECIMAL(18,2) 16: larger values fail (arithmetic overflow)"
+   },
+   {
+    "severity": "warning",
+    "code": "types.precision-loss",
+    "message": "DBO.SALES.Total \u2190 SUM(r.Amount * 1.1): DECIMAL(38,3) into DECIMAL(18,2): decimals beyond 2 are rounded"
+   }
+  ]
+ },
+ {
+  "id": "snow",
+  "title": "Following a path through JSON",
+  "dialect": "Snowflake",
+  "blurb": "A document is built, copied whole, then picked apart by path.",
+  "sql": "CREATE TABLE land.src (sku STRING, name STRING, qty NUMBER, v VARIANT);\nCREATE TABLE core.docs (id NUMBER, doc VARIANT);\nCREATE TABLE core.copy (doc VARIANT);\nCREATE TABLE core.flat (cust VARIANT, cust_id STRING, total NUMBER);\n\nINSERT INTO core.docs (id, doc)\nSELECT qty, OBJECT_CONSTRUCT('sku', sku, 'name', name, 'more', v) FROM land.src;\n\nINSERT INTO core.copy (doc) SELECT doc FROM core.docs;\n\nINSERT INTO core.flat (cust, cust_id, total)\nSELECT doc:more:customer, doc:more:customer.id::STRING, SUM(doc:more:amount)\nFROM core.copy GROUP BY 1, 2;\n",
+  "edges": [
+   {
+    "source": "LAND.SRC.qty",
+    "target": "CORE.DOCS.id",
+    "kind": "Direct",
+    "category": "value",
+    "expression": "qty"
+   },
+   {
+    "source": "LAND.SRC.sku",
+    "target": "CORE.DOCS.doc:sku",
+    "kind": "Construct",
+    "category": "value",
+    "transforms": [
+     "OBJECT_CONSTRUCT"
+    ],
+    "expression": "OBJECT_CONSTRUCT('sku', sku, 'name', name, 'more', v)"
+   },
+   {
+    "source": "LAND.SRC.name",
+    "target": "CORE.DOCS.doc:name",
+    "kind": "Construct",
+    "category": "value",
+    "transforms": [
+     "OBJECT_CONSTRUCT"
+    ],
+    "expression": "OBJECT_CONSTRUCT('sku', sku, 'name', name, 'more', v)"
+   },
+   {
+    "source": "LAND.SRC.v",
+    "target": "CORE.DOCS.doc:more",
+    "kind": "Construct",
+    "category": "value",
+    "transforms": [
+     "OBJECT_CONSTRUCT"
+    ],
+    "expression": "OBJECT_CONSTRUCT('sku', sku, 'name', name, 'more', v)"
+   },
+   {
+    "source": "CORE.DOCS.doc",
+    "target": "CORE.COPY.doc",
+    "kind": "Direct",
+    "category": "value",
+    "expression": "doc"
+   },
+   {
+    "source": "CORE.COPY.doc:more.customer",
+    "target": "CORE.FLAT.cust",
+    "kind": "Extract",
+    "category": "value",
+    "expression": "doc:more:customer"
+   },
+   {
+    "source": "CORE.COPY.doc:more.customer.id",
+    "target": "CORE.FLAT.cust_id",
+    "kind": "Cast",
+    "category": "value",
+    "transforms": [
+     "::STRING"
+    ],
+    "expression": "doc:more:customer.id::STRING"
+   },
+   {
+    "source": "CORE.COPY.doc:more.amount",
+    "target": "CORE.FLAT.total",
+    "kind": "Aggregate",
+    "category": "value",
+    "transforms": [
+     "SUM"
+    ],
+    "expression": "SUM(doc:more:amount)",
+    "opaque": true
+   },
+   {
+    "source": "CORE.COPY.doc:more.customer",
+    "target": "CORE.FLAT.cust",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "opaque": true
+   },
+   {
+    "source": "CORE.COPY.doc:more.customer.id",
+    "target": "CORE.FLAT.cust",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "transforms": [
+     "::STRING"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "CORE.COPY.doc:more.customer",
+    "target": "CORE.FLAT.cust_id",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "opaque": true
+   },
+   {
+    "source": "CORE.COPY.doc:more.customer.id",
+    "target": "CORE.FLAT.cust_id",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "transforms": [
+     "::STRING"
+    ],
+    "opaque": true
+   },
+   {
+    "source": "CORE.COPY.doc:more.customer",
+    "target": "CORE.FLAT.total",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "opaque": true
+   },
+   {
+    "source": "CORE.COPY.doc:more.customer.id",
+    "target": "CORE.FLAT.total",
+    "kind": "GroupBy",
+    "category": "indirect",
+    "transforms": [
+     "::STRING"
+    ],
+    "opaque": true
+   }
+  ],
+  "diagnostics": []
+ }
+]

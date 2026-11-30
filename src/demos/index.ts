@@ -17,4 +17,16 @@ export const demos: Record<string, Demo> = {
       'One main motion, the chair’s options, and a ballot box. This runs in your browser on a small re-implementation of the rules, not the application itself.',
     component: defineAsyncComponent(() => import('./MotionSimulator.vue')),
   },
+  'lineage-explorer': {
+    title: 'Explore real lineage output',
+    description:
+      'Two small scripts and the lineage sqlforge computed for them. The results were produced by the engine ahead of time; the page only lets you browse them.',
+    component: defineAsyncComponent(() => import('./LineageExplorer.vue')),
+  },
+  'transport-solver': {
+    title: 'Change the data, solve again',
+    description:
+      'The transportation model above, with its example data. Edit any number and it is re-solved in your browser — by a small simplex routine written for this page, not by Optimus’s own solvers.',
+    component: defineAsyncComponent(() => import('./TransportSolver.vue')),
+  },
 }

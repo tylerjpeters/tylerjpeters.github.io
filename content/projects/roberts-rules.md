@@ -24,7 +24,7 @@ It is built for small assemblies — boards, committees, working groups — that
 
 The backend is Spring Boot on Java 21 with PostgreSQL; the frontend is Vue 3 with PrimeVue; sign-in is handled by Keycloak; live updates go over STOMP on a WebSocket, one topic per team.
 
-The part I care most about is the **rules engine**. It is a single class of pure functions over a handful of enums — no framework, no database, nothing but the JDK. Each function answers one question ("may this motion be seconded?") with either *yes* or *no, because…*, and that reason is exactly what the person sees when the application refuses them. Because the engine depends on nothing, its specification is a plain Java file that CI compiles and runs in seconds, separately from the slower tests that need a database.
+The centre of it is the **rules engine**. It is a single class of pure functions over a handful of enums — no framework, no database, nothing but the JDK. Each function answers one question ("may this motion be seconded?") with either *yes* or *no, because…*, and that reason is exactly what the person sees when the application refuses them. Because the engine depends on nothing, its specification is a plain Java file that CI compiles and runs in seconds, separately from the slower tests that need a database.
 
 Two modelling decisions keep it small:
 

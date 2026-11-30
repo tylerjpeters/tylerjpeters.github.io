@@ -4,7 +4,7 @@ description: How Robert's Rules decides a vote in a dozen lines — what counts 
 tags: [roberts-rules, java]
 ---
 
-When I started on [Robert's Rules](/projects/roberts-rules), I assumed deciding a vote would be the easy part. Count the ayes, count the noes, compare. It turned out to be the place where the most questions hide in the fewest lines. This is the whole function:
+Deciding a vote sounds like the easy part of [Robert's Rules](/projects/roberts-rules): count the ayes, count the noes, compare. It is also where the most questions hide in the fewest lines. This is the whole function:
 
 ```java
 public static VoteOutcome tally(int votesFor, int votesAgainst, int votesAbstain,
@@ -44,7 +44,7 @@ tally(1, 0, 9, MAJORITY, 0)   == ADOPTED
 tally(2, 1, 6, TWO_THIRDS, 0) == ADOPTED
 ```
 
-(One caveat I should be honest about: the book defines quorum by who is *present*. This application decides many things asynchronously, where "present" has no clear meaning, so it counts ballots instead. That is a deliberate departure.)
+(One caveat: the book defines quorum by who is *present*. This application decides many things asynchronously, where "present" has no clear meaning, so it counts ballots instead. That is a deliberate departure.)
 
 ## The majority that isn't "half"
 
