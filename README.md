@@ -24,6 +24,7 @@ Everything lives in `content/`:
 | `content/blog/*.md`     | `/blog/<slug>`     | Name files `YYYY-MM-DD-slug.md`                    |
 | `content/projects/*.md` | `/projects/<slug>` | `icon`, `status`, `order`, `repo`, `url` supported |
 | `content/pages/about.md`| `/about`           |                                                    |
+| `content/pages/resume.md`| `/resume`         | "Save as PDF" prints this page with a print stylesheet |
 
 Front matter:
 
@@ -45,11 +46,33 @@ updated: 2026-12-05  # optional
 
 Site title, navigation, and social links are in `site.config.ts`.
 
+### Project demos
+
+A project page can embed an interactive demo with `demo: <name>` in its front matter. Demos are
+Vue components registered in `src/demos/index.ts` and are loaded only when their page is opened.
+`src/demos/lineage-data.json` is real output captured from the sqlforge CLI; regenerate it there if the examples change.
+
+## Contact form
+
+`/contact` posts inquiries as JSON to a hosted form endpoint — the site itself has no server.
+
+1. Create a form at a provider that accepts JSON posts (for example [Formspree](https://formspree.io)).
+2. Put its URL in `contact.endpoint` in `site.config.ts` (or set `VITE_CONTACT_ENDPOINT` at build time).
+
+Until an endpoint is set, the form is shown with a notice and its send button disabled. The
+fields sent are `name`, `email`, `topic`, `message` and `_subject`. A hidden honeypot field drops
+bot submissions. Topics are listed in `site.config.ts`; `/contact?about=<project>` preselects the
+project topic.
+
 ## How it fits together
 
 - **`plugins/markdown.ts`** — a Vite plugin that renders Markdown at build time (markdown-it,
   KaTeX, Shiki). The browser receives finished HTML; no parser or highlighter is shipped. It also
   writes the Atom feed (`/feed.xml`).
+- **`plugins/static-pages.ts`** — after the build, writes an HTML file per route with that page's
+  title, description, canonical URL, Open Graph tags and its content, plus `sitemap.xml` and
+  `robots.txt`. Link previews and crawlers get real pages; browsers load the app over them.
+- **TanStack Form** (`src/pages/ContactPage.vue`) — contact form state and validation.
 - **TanStack Router** (`src/router.ts`) — routing, typed search params (`/blog?q=…&tag=…`),
   loaders, and preload-on-hover.
 - **TanStack Query** (`src/lib/content.ts`) — each article is a lazily loaded chunk, fetched and
@@ -78,5 +101,6 @@ tests check that the two agree.
 `.github/workflows/deploy.yml` builds on every push and pull request, and deploys `main` to
 GitHub Pages. This needs **Settings → Pages → Source** set to **GitHub Actions** (one-time).
 
-GitHub Pages has no SPA rewrite, so the build copies `index.html` to `404.html`; deep links load
-the app through that fallback.
+Every known route has its own HTML file (`/blog/some-post` is served from
+`blog/some-post.html`). Unknown URLs fall through to `404.html`, which loads the app and shows
+its not-found page. `public/og.png` is the image used in link previews.

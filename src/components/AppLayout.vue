@@ -24,7 +24,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <UHeader v-model:open="menuOpen" to="/" :toggle="{ color: 'neutral', variant: 'ghost' }">
+  <UHeader v-model:open="menuOpen" to="/" class="print:hidden" :toggle="{ color: 'neutral', variant: 'ghost' }">
     <template #title>
       <span class="font-semibold tracking-tight">{{ site.title }}</span>
     </template>
@@ -54,9 +54,9 @@ const year = new Date().getFullYear()
     <Outlet />
   </UMain>
 
-  <USeparator />
+  <USeparator class="print:hidden" />
 
-  <UFooter>
+  <UFooter class="print:hidden">
     <template #left>
       <p class="text-sm text-muted">© {{ year }} {{ site.author }}</p>
     </template>

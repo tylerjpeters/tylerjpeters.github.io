@@ -175,3 +175,49 @@ html {
 .markdown blockquote p::after {
   content: none;
 }
+
+/* ---------------------------------------------------------------------------
+   Print: used by the résumé's "Save as PDF", and sensible for articles too.
+   ------------------------------------------------------------------------ */
+@media print {
+  .heading-anchor,
+  .code-copy {
+    display: none !important;
+  }
+  html {
+    font-size: 11pt;
+  }
+  body {
+    background: #fff;
+  }
+  .markdown a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .markdown :is(h2, h3) {
+    break-after: avoid;
+  }
+  .markdown :is(li, pre, table, blockquote) {
+    break-inside: avoid;
+  }
+  @page {
+    margin: 16mm;
+  }
+}
+
+/* Résumé: tighter rhythm than long-form prose. */
+.resume .markdown h2 {
+  margin-top: 2.2em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--ui-border);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.resume .markdown h3 {
+  margin-bottom: 0.2em;
+}
+.resume .markdown h3 + p {
+  margin-top: 0;
+  color: var(--ui-text-muted);
+}

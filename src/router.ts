@@ -68,6 +68,22 @@ const aboutRoute = createRoute({
   component: lazyRouteComponent(() => import('./pages/AboutPage.vue')),
 })
 
+const resumeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: 'resume',
+  loader: ({ context }) => contentLoader('pages', 'resume', context),
+  component: lazyRouteComponent(() => import('./pages/ResumePage.vue')),
+})
+
+const contactRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: 'contact',
+  validateSearch: (search: Record<string, unknown>): { about?: string } => ({
+    about: typeof search.about === 'string' && search.about ? search.about.slice(0, 80) : undefined,
+  }),
+  component: lazyRouteComponent(() => import('./pages/ContactPage.vue')),
+})
+
 const routeTree = rootRoute.addChildren([
   homeRoute,
   projectsRoute,
@@ -75,6 +91,8 @@ const routeTree = rootRoute.addChildren([
   blogRoute,
   postRoute,
   aboutRoute,
+  resumeRoute,
+  contactRoute,
 ])
 
 export function createRouter(queryClient: QueryClient) {

@@ -13,7 +13,20 @@ export const site = {
     { label: 'Projects', to: '/projects', icon: 'i-lucide-boxes' },
     { label: 'Blog', to: '/blog', icon: 'i-lucide-pen-line' },
     { label: 'About', to: '/about', icon: 'i-lucide-user-round' },
+    { label: 'Résumé', to: '/resume', icon: 'i-lucide-file-text' },
+    { label: 'Contact', to: '/contact', icon: 'i-lucide-mail' },
   ],
+  contact: {
+    /**
+     * Where the contact form sends inquiries: any endpoint that accepts a JSON
+     * POST and answers 2xx — Formspree (https://formspree.io/f/<form-id>),
+     * Getform, Basin, or a function of your own. The form is shown but
+     * disabled, with a notice, until this is set.
+     */
+    endpoint: '' as string,
+    /** What an inquiry can be about; the first is the default. */
+    topics: ['General', 'A project on this site', 'Work opportunity', 'Collaboration or speaking'],
+  },
   socials: [
     { label: 'GitHub', icon: 'i-simple-icons-github', to: 'https://github.com/tylerjpeters' },
     { label: 'LinkedIn', icon: 'i-lucide-linkedin', to: 'https://www.linkedin.com/in/peterstylerj' },

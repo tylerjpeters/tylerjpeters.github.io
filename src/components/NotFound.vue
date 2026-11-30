@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { usePageMeta } from '@/lib/head'
 
-usePageMeta('Page not found')
+usePageMeta('Page not found', undefined, { noindex: true })
 </script>
 
 <template>

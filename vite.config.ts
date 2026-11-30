@@ -1,11 +1,11 @@
-import { copyFileSync, readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import { join } from 'node:path'
-import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import ui from '@nuxt/ui/vite'
 import markdown from './plugins/markdown.ts'
+import staticPages from './plugins/static-pages.ts'
 import { site } from './site.config.ts'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
@@ -20,17 +20,6 @@ function contentIcons() {
     if (match) icons.add(match[1])
   }
   return [...icons]
-}
-
-/** GitHub Pages serves 404.html for unknown paths; shipping the app there makes deep links work. */
-function spaFallback(): Plugin {
-  return {
-    name: 'site:spa-fallback',
-    apply: 'build',
-    closeBundle() {
-      copyFileSync(join(root, 'dist/index.html'), join(root, 'dist/404.html'))
-    },
-  }
 }
 
 export default defineConfig({
@@ -50,7 +39,7 @@ export default defineConfig({
         },
       },
     }),
-    spaFallback(),
+    staticPages({ site }),
   ],
   resolve: {
     alias: { '@': join(root, 'src') },
