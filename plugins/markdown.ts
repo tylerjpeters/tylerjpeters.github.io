@@ -46,7 +46,7 @@ const slugify = (value: string) =>
     .replace(/[^\p{L}\p{N}\s-]/gu, '')
     .replace(/\s+/g, '-')
 
-const escapeHtml = (value: string) =>
+export const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 function toIsoDate(value: unknown): string | undefined {
@@ -191,23 +191,41 @@ export default function markdown({ site, contentDir = 'content' }: MarkdownPlugi
     },
 
     generateBundle() {
-      const dir = resolve(root, contentDir, 'blog')
-      const posts = readdirSync(dir)
-        .filter((name) => name.endsWith('.md'))
-        .map((name) => {
-          const file = join(dir, name)
-          const { meta, content } = parseEntry(file, readFileSync(file, 'utf8'))
-          return { meta, html: render(content).html }
-        })
-        .filter(({ meta }) => !meta.draft)
-        .sort((a, b) => (b.meta.date ?? '').localeCompare(a.meta.date ?? ''))
-
+      const posts = loadCollection(resolve(root, contentDir), 'blog', render)
       this.emitFile({ type: 'asset', fileName: 'feed.xml', source: atomFeed(site, posts) })
     },
   }
 }
 
-function atomFeed(site: SiteConfig, posts: { meta: EntryMeta; html: string }[]) {
+export interface RenderedEntry {
+  meta: EntryMeta
+  html: string
+}
+
+/** Reads and renders every published entry of a collection (drafts excluded), newest first. */
+export function loadCollection(
+  contentRoot: string,
+  collection: string,
+  render: Awaited<ReturnType<typeof createRenderer>>,
+): RenderedEntry[] {
+  const dir = join(contentRoot, collection)
+  return readdirSync(dir)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => {
+      const file = join(dir, name)
+      const { meta, content } = parseEntry(file, readFileSync(file, 'utf8'))
+      return { meta, html: render(content).html }
+    })
+    .filter(({ meta }) => !meta.draft)
+    .sort(
+      (a, b) =>
+        (b.meta.date ?? '').localeCompare(a.meta.date ?? '') ||
+        (a.meta.order ?? Infinity) - (b.meta.order ?? Infinity) ||
+        a.meta.title.localeCompare(b.meta.title),
+    )
+}
+
+function atomFeed(site: SiteConfig, posts: RenderedEntry[]) {
   const isoTime = (date?: string) => new Date(date ?? Date.now()).toISOString()
   const updated = isoTime(posts[0]?.meta.updated ?? posts[0]?.meta.date)
   const entries = posts

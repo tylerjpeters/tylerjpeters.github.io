@@ -14,4 +14,7 @@ const router = createRouter(queryClient)
 
 interceptLinks(router)
 
+// Static pages ship their own head tags for crawlers; from here unhead owns them.
+document.head.querySelectorAll('[data-prerendered]').forEach((element) => element.remove())
+
 createApp(App, { router }).use(VueQueryPlugin, { queryClient }).use(ui).mount('#app')

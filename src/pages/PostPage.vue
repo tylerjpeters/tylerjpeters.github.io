@@ -12,6 +12,7 @@ const { data: doc } = useQuery(computed(() => entryQueryOptions('blog', params.v
 usePageMeta(
   () => doc.value?.meta.title,
   () => doc.value?.meta.description,
+  { type: 'article' },
 )
 
 // `posts` is newest-first, so the "next" (newer) post sits one index earlier.
