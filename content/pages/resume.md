@@ -32,9 +32,13 @@ A SQL parser and column-level lineage engine for T-SQL and Snowflake, written in
 
 A web application for running meetings under Robert's Rules of Order.
 
+### [Puzzle Lab](/projects/puzzle-lab)
+
+A generator for 79 kinds of logic puzzle, each modelled as an integer program and proved to have exactly one answer.
+
 ## Skills
 
-- **Languages:** Rust, SQL (T-SQL, Snowflake), Java, TypeScript, Python
+- **Languages:** Rust, SQL (T-SQL, Snowflake), Java, Julia, TypeScript, Python
 - **Data:** pipelines and migrations, SQL Server, Snowflake, PostgreSQL, column-level lineage
 - **Optimization:** linear and mixed-integer programming, constraint programming, scheduling
 - **Web:** Vue, Spring Boot, WebAssembly

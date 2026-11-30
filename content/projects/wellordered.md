@@ -3,7 +3,8 @@ title: wellordered
 description: Write-up coming soon.
 icon: i-lucide-list-ordered
 status: in progress
-order: 1
+order: 9
+featured: false
 tags: []
 # repo: https://github.com/tylerjpeters/wellordered
 # url: https://example.com
