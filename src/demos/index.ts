@@ -32,7 +32,7 @@ export const demos: Record<string, Demo> = {
   'transport-solver': {
     title: 'Change the data, solve again',
     description:
-      'The transportation model above, with its example data. Edit any number and it is re-solved in your browser — by a small simplex routine written for this page, not by Optimus’s own solvers.',
+      'The transportation model above, with its example data. Edit any number and it is re-solved in your browser — by a small simplex routine written for this page, not by Optimus’s own solvers. For the real thing, use the Visit button at the top of this page.',
     component: defineAsyncComponent(() => import('./TransportSolver.vue')),
   },
 }

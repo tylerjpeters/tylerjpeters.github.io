@@ -48,7 +48,7 @@ const relatedPosts = computed(() => posts.filter((post) => post.tags.includes(pa
           variant="outline"
           size="xs"
         >
-          Visit
+          Open the app
         </UButton>
       </div>
     </template>

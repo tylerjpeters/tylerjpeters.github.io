@@ -4,7 +4,7 @@ description: Optimus runs optimization solvers inside the page. Starting one is 
 tags: [optimus, webassembly, optimization]
 ---
 
-[Optimus](/projects/optimus) solves scheduling and optimization models in the browser. The solvers are compiled to WebAssembly and run on the device of the person with the problem.
+[Optimus](/projects/optimus) solves scheduling and optimization models in the browser — you can [try it here](https://tylerjpeters.github.io/optimus/). The solvers are compiled to WebAssembly and run on the device of the person with the problem.
 
 That has an obvious first consequence: a solver is a long, tight loop, and a browser tab has one thread for everything the user can see. Run the solver there and the page freezes until it finishes. So each solve gets its own Web Worker, and the page talks to it by messages.
 

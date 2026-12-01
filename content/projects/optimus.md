@@ -6,11 +6,12 @@ status: in progress
 order: 3
 tags: [rust, webassembly, optimization, scheduling]
 demo: transport-solver
+url: https://tylerjpeters.github.io/optimus/
 ---
 
 Rosters, on-call rotas, timetables, league seasons, a job shop — these are all the same kind of problem: a set of decisions, rules they must respect, and something to make as good as possible. The mathematics for solving them is decades old and very good. What is missing is a way in for the person who actually has the problem.
 
-Optimus is an attempt at that way in. You describe the problem as a model, enter data in tables, and solve it in the browser. The solvers run on your own device; the model and data are not sent anywhere to be solved.
+Optimus is an attempt at that way in. You describe the problem as a model, enter data in tables, and solve it in the browser. **[Open Optimus](https://tylerjpeters.github.io/optimus/)** to try it. The solvers run on your own device; the model and data are not sent anywhere to be solved.
 
 ## One model, several ways to see it
 
@@ -49,7 +50,7 @@ $$
 \end{aligned}
 $$
 
-With two plants and three markets, Optimus reports an optimal cost of 1707.5. You can change the numbers and re-solve it at the bottom of this page.
+With two plants and three markets, Optimus reports an optimal cost of 1707.5. You can change the numbers and re-solve it at the bottom of this page, or load the same model in [the app itself](https://tylerjpeters.github.io/optimus/).
 
 Not everyone wants to read that text, and they should not have to. The same model document is shown at three levels:
 

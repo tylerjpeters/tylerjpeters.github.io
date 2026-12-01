@@ -22,7 +22,7 @@ Data pipelines and migrations
 
 ### [Optimus](/projects/optimus)
 
-A browser-based workbench for scheduling and optimization models, with its own modeling language and solvers that run on the user's device.
+A browser-based workbench for scheduling and optimization models, with its own modeling language and solvers that run on the user's device. [Live app](https://tylerjpeters.github.io/optimus/).
 
 ### [sqlforge](/projects/sqlforge)
 
